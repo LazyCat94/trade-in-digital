@@ -443,8 +443,12 @@ main {
 }
 
 .game-tid {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.72);
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.75);
+  color: #fff;
   font-weight: 600;
   letter-spacing: 0.04em;
 }

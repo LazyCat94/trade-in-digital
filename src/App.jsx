@@ -116,18 +116,18 @@ const i18n = {
 
 /* ═══════════════════ GAMES ═══════════════════ */
 const GAMES = [
-  { id: 1, title: "GTA VI", publisher: "Rockstar", eur: 79.99, usd: 69.99, year: 2026, from: "#78a83d", to: "#e7b94c" },
-  { id: 2, title: "Assassin's Creed Shadows", publisher: "Ubisoft", eur: 69.99, usd: 69.99, year: 2025, from: "#1d2947", to: "#cc5960" },
-  { id: 3, title: "EA Sports FC 26", publisher: "EA", eur: 69.99, usd: 69.99, year: 2025, from: "#35a981", to: "#0e4165" },
-  { id: 4, title: "Resident Evil Requiem", publisher: "Capcom", eur: 69.99, usd: 69.99, year: 2026, from: "#591f2d", to: "#b5473d" },
-  { id: 5, title: "Final Fantasy VII Rebirth", publisher: "Square Enix", eur: 69.99, usd: 69.99, year: 2024, from: "#3586c4", to: "#9dd8e2" },
-  { id: 6, title: "Elden Ring", publisher: "Bandai Namco", eur: 59.99, usd: 59.99, year: 2022, from: "#98772b", to: "#d8bc64" },
-  { id: 7, title: "Spider-Man 2", publisher: "Sony", eur: 69.99, usd: 69.99, year: 2023, from: "#c73b46", to: "#273b89" },
-  { id: 8, title: "Hogwarts Legacy", publisher: "Warner Bros.", eur: 59.99, usd: 59.99, year: 2023, from: "#263b69", to: "#ae7d34" },
-  { id: 9, title: "Star Wars Outlaws", publisher: "Ubisoft", eur: 69.99, usd: 69.99, year: 2024, from: "#141c3a", to: "#e4a746" },
-  { id: 10, title: "Astro Bot", publisher: "Sony", eur: 69.99, usd: 59.99, year: 2024, from: "#2f9dc2", to: "#e6c951" },
-  { id: 11, title: "Call of Duty: Black Ops 6", publisher: "Activision", eur: 69.99, usd: 69.99, year: 2024, from: "#b55b31", to: "#292f38" },
-  { id: 12, title: "Phantom Blade Zero", publisher: "S-Game", eur: 69.99, usd: 69.99, year: 2026, from: "#251d39", to: "#cc5b68" },
+  { id: 1, title: "GTA VI", publisher: "Rockstar", eur: 79.99, usd: 69.99, year: 2026, from: "#78a83d", to: "#e7b94c", cover: "covers/gta-vi.jpg" },
+  { id: 2, title: "Assassin's Creed Shadows", publisher: "Ubisoft", eur: 69.99, usd: 69.99, year: 2025, from: "#1d2947", to: "#cc5960", cover: "covers/assassins-creed-shadows.jpg" },
+  { id: 3, title: "EA Sports FC 26", publisher: "EA", eur: 69.99, usd: 69.99, year: 2025, from: "#35a981", to: "#0e4165", cover: "covers/ea-sports-fc-26.jpg" },
+  { id: 4, title: "Resident Evil Requiem", publisher: "Capcom", eur: 69.99, usd: 69.99, year: 2026, from: "#591f2d", to: "#b5473d", cover: "covers/resident-evil-requiem.jpg" },
+  { id: 5, title: "Final Fantasy VII Rebirth", publisher: "Square Enix", eur: 69.99, usd: 69.99, year: 2024, from: "#3586c4", to: "#9dd8e2", cover: "covers/ff7-rebirth.jpg" },
+  { id: 6, title: "Elden Ring", publisher: "Bandai Namco", eur: 59.99, usd: 59.99, year: 2022, from: "#98772b", to: "#d8bc64", cover: "covers/elden-ring.jpg" },
+  { id: 7, title: "Spider-Man 2", publisher: "Sony", eur: 69.99, usd: 69.99, year: 2023, from: "#c73b46", to: "#273b89", cover: "covers/spider-man-2.jpg" },
+  { id: 8, title: "Hogwarts Legacy", publisher: "Warner Bros.", eur: 59.99, usd: 59.99, year: 2023, from: "#263b69", to: "#ae7d34", cover: "covers/hogwarts-legacy.jpg" },
+  { id: 9, title: "Star Wars Outlaws", publisher: "Ubisoft", eur: 69.99, usd: 69.99, year: 2024, from: "#141c3a", to: "#e4a746", cover: "covers/star-wars-outlaws.jpg" },
+  { id: 10, title: "Astro Bot", publisher: "Sony", eur: 69.99, usd: 59.99, year: 2024, from: "#2f9dc2", to: "#e6c951", cover: "covers/astro-bot.jpg" },
+  { id: 11, title: "Call of Duty: Black Ops 6", publisher: "Activision", eur: 69.99, usd: 69.99, year: 2024, from: "#b55b31", to: "#292f38", cover: "covers/call-of-duty-bo6.jpg" },
+  { id: 12, title: "Phantom Blade Zero", publisher: "S-Game", eur: 69.99, usd: 69.99, year: 2026, from: "#251d39", to: "#cc5b68", cover: "covers/phantom-blade-zero.jpg" },
 ];
 
 const SPLIT = { seller: 0.7, publisher: 0.2, platform: 0.1 };
@@ -317,7 +317,15 @@ function GameCard({ game, index, selected, onClick, currency }) {
       onClick={onClick}
       aria-pressed={selected}
     >
-      <div className="game-cover">
+      <div
+        className="game-cover"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0,.55) 0%, transparent 40%), linear-gradient(transparent 45%,rgba(0,0,0,.75)), url(/${game.cover}), linear-gradient(145deg, ${game.from}, ${game.to})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundOrigin: "border-box",
+        }}
+      >
         <span className="game-tid mono">TID-{pad(index + 1)}</span>
         <span className="game-title">{game.title}</span>
       </div>
@@ -443,7 +451,14 @@ export default function App() {
         <section className="simulator-panel">
           <div className="simulator-left">
             <div className="sim-game-info">
-              <div className="sim-cover" style={{ background: `linear-gradient(145deg, ${selectedGame.from}, ${selectedGame.to})` }} />
+              <div
+                className="sim-cover"
+                style={{
+                  backgroundImage: `url(/${selectedGame.cover}), linear-gradient(145deg, ${selectedGame.from}, ${selectedGame.to})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              />
               <div>
                 <div className="sim-game-title">{selectedGame.title}</div>
                 <div className="sim-game-sub">{selectedGame.publisher} · {selectedGame.year}</div>
